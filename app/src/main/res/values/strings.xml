@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Darkrai</string>
+    <string name="channel_pipeline_name">Darkrai Pipeline</string>
+    <string name="channel_pipeline_desc">Shows sequential video rendering and publishing progress.</string>
+</resources>
