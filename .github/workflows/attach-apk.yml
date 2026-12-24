@@ -1,0 +1,23 @@
+name: Attach APK to release
+
+on:
+  push:
+    paths:
+      - '.github/workflows/attach-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: curl -fsSL --retry 3 -o Darkrai-1.0.apk "https://tmpfiles.org/dl/1798131191.ace92a28e7b8ae89/wpAfPiwZuPrU/darkrai-1.0.apk"
+      - name: Check file
+        run: ls -l Darkrai-1.0.apk && file Darkrai-1.0.apk
+      - name: Upload to release v1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v1.0 Darkrai-1.0.apk --clobber --repo "${{ github.repository }}"
