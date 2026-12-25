@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="darkrai_background">#FAFAFA</color>
-    <color name="darkrai_surface">#FFFFFF</color>
-    <color name="darkrai_accent">#E11D48</color>
-    <color name="darkrai_ink">#09090B</color>
+    <color name="darkrai_background">#0B0D12</color>
+    <color name="darkrai_surface">#12151D</color>
+    <color name="darkrai_accent">#FF3D5A</color>
+    <color name="darkrai_ink">#F2F5FA</color>
 </resources>
