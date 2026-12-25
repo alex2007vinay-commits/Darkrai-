@@ -26,13 +26,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -51,51 +52,65 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 
 object DarkraiColors {
-    val Background = Color(0xFFFAFAFA)      // Soft Alabaster canvas
-    val Card = Color(0xFFFFFFFF)            // Pure White card
-    val SubtleSurface = Color(0xFFF4F4F5)   // Subtle Zinc container
-    val Border = Color(0xFFE4E4E7)          // 1dp hairline border
-    val Ink = Color(0xFF09090B)             // Deep ink primary text
-    val Muted = Color(0xFF71717A)           // Muted slate secondary text
-    val Accent = Color(0xFFE11D48)          // Darkrai Crimson accent
-    val AccentDark = Color(0xFFBE123C)
-    val AccentSoft = Color(0xFFFFF1F2)      // Soft rose pill
-    val SuccessBg = Color(0xFFECFDF5)
-    val SuccessText = Color(0xFF047857)
-    val WarningBg = Color(0xFFFFFBEB)
-    val WarningText = Color(0xFFB45309)
-    val ErrorBg = Color(0xFFFEF2F2)
-    val ErrorText = Color(0xFFB91C1C)
-    val InfoBg = Color(0xFFEFF6FF)
-    val InfoText = Color(0xFF1D4ED8)
+    val Background = Color(0xFF0B0D12)      // Midnight canvas
+    val Card = Color(0xFF12151D)            // Raised surface
+    val SubtleSurface = Color(0xFF181C26)   // Inset container
+    val Border = Color(0xFF252C3A)          // Visible hairline
+    val BorderSoft = Color(0xFF1C2230)      // Soft card hairline
+    val Ink = Color(0xFFF2F5FA)             // Primary text
+    val Muted = Color(0xFF8B97AA)           // Secondary text
+    val Dim = Color(0xFFAAB4C5)             // Body secondary text
+    val Accent = Color(0xFFFF3D5A)          // Darkrai crimson
+    val AccentDark = Color(0xFFFF9DB0)      // Crimson text on soft fill
+    val AccentSoft = Color(0xFF2E141C)      // Crimson tint fill
+    val SuccessBg = Color(0xFF112925)
+    val SuccessText = Color(0xFF7FF0C4)
+    val WarningBg = Color(0xFF2C2616)
+    val WarningText = Color(0xFFFFD985)
+    val ErrorBg = Color(0xFF33131A)
+    val ErrorText = Color(0xFFFF8095)
+    val InfoBg = Color(0xFF201A37)
+    val InfoText = Color(0xFFCBB6FF)
+    val OnAccent = Color(0xFFFFFFFF)
+    val VideoBackdrop = Color(0xFF000000)
 }
 
-val DarkraiLightColorScheme = lightColorScheme(
+val DarkraiColorScheme = darkColorScheme(
     background = DarkraiColors.Background,
     surface = DarkraiColors.Card,
     surfaceVariant = DarkraiColors.SubtleSurface,
     primary = DarkraiColors.Accent,
-    onPrimary = Color.White,
+    onPrimary = DarkraiColors.OnAccent,
     primaryContainer = DarkraiColors.AccentSoft,
     onPrimaryContainer = DarkraiColors.AccentDark,
+    secondaryContainer = DarkraiColors.SubtleSurface,
+    onSecondaryContainer = DarkraiColors.Ink,
     outline = DarkraiColors.Border,
-    outlineVariant = DarkraiColors.Border,
+    outlineVariant = DarkraiColors.BorderSoft,
     onBackground = DarkraiColors.Ink,
     onSurface = DarkraiColors.Ink,
-    onSurfaceVariant = DarkraiColors.Muted
+    onSurfaceVariant = DarkraiColors.Muted,
+    surfaceContainerLowest = DarkraiColors.Background,
+    surfaceContainerLow = DarkraiColors.Background,
+    surfaceContainer = DarkraiColors.Card,
+    surfaceContainerHigh = DarkraiColors.SubtleSurface,
+    surfaceContainerHighest = DarkraiColors.SubtleSurface,
+    inverseSurface = DarkraiColors.Ink,
+    inverseOnSurface = DarkraiColors.Background,
+    inversePrimary = DarkraiColors.Accent
 )
 
 @Composable
 fun DarkraiTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = DarkraiLightColorScheme,
+        colorScheme = DarkraiColorScheme,
         content = content
     )
 }
 
 @Composable
 fun DarkraiScreenHeader(
-    brandTag: String = "DARKRAI",
+    brandTag: String = "",
     title: String,
     subtitle: String? = null,
     leading: (@Composable () -> Unit)? = null,
@@ -104,7 +119,7 @@ fun DarkraiScreenHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 14.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -117,19 +132,21 @@ fun DarkraiScreenHeader(
                 Spacer(Modifier.width(8.dp))
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    text = brandTag,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.4.sp,
-                    color = DarkraiColors.Muted
-                )
+                if (brandTag.isNotBlank()) {
+                    Text(
+                        text = brandTag,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.4.sp,
+                        color = DarkraiColors.Muted
+                    )
+                }
                 Text(
                     text = title,
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.ExtraBold,
                     color = DarkraiColors.Ink,
-                    letterSpacing = (-0.5).sp
+                    letterSpacing = (-0.4).sp
                 )
                 if (!subtitle.isNullOrBlank()) {
                     Text(
@@ -154,7 +171,7 @@ fun DarkraiCard(
         modifier = modifier.fillMaxWidth(),
         color = DarkraiColors.Card,
         shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, DarkraiColors.Border),
+        border = BorderStroke(1.dp, DarkraiColors.BorderSoft),
         shadowElevation = 0.dp
     ) {
         Column(
@@ -184,20 +201,20 @@ fun DarkraiChip(
     leadingDotColor: Color? = null,
     modifier: Modifier = Modifier
 ) {
-    val bg = if (selected) DarkraiColors.Accent else DarkraiColors.Card
-    val border = if (selected) DarkraiColors.Accent else DarkraiColors.Border
-    val textColor = if (selected) Color.White else DarkraiColors.Ink
+    val bg = if (selected) DarkraiColors.AccentSoft else DarkraiColors.SubtleSurface
+    val border = if (selected) DarkraiColors.Accent.copy(alpha = 0.55f) else DarkraiColors.Border
+    val textColor = if (selected) Color(0xFFFFD7DE) else DarkraiColors.Dim
 
     Surface(
         color = bg,
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(50),
         border = BorderStroke(1.dp, border),
         modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(50))
             .clickable(onClick = onClick)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -206,7 +223,7 @@ fun DarkraiChip(
                     modifier = Modifier
                         .size(8.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(if (selected) Color.White else leadingDotColor)
+                        .background(leadingDotColor)
                 )
             }
             Text(
@@ -229,14 +246,14 @@ fun DarkraiSoftChip(
 ) {
     val bg = if (selected) DarkraiColors.AccentSoft else DarkraiColors.SubtleSurface
     val border = if (selected) DarkraiColors.Accent else DarkraiColors.Border
-    val textColor = if (selected) DarkraiColors.AccentDark else DarkraiColors.Ink
+    val textColor = if (selected) Color(0xFFFFD7DE) else DarkraiColors.Dim
 
     Surface(
         color = bg,
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(50),
         border = BorderStroke(1.dp, border),
         modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(50))
             .clickable(onClick = onClick)
     ) {
         Text(
@@ -280,24 +297,41 @@ fun DarkraiPrimaryButton(
     enabled: Boolean = true,
     icon: ImageVector? = null
 ) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        shape = RoundedCornerShape(12.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = DarkraiColors.Accent,
-            contentColor = Color.White,
-            disabledContainerColor = DarkraiColors.SubtleSurface,
-            disabledContentColor = DarkraiColors.Muted
-        ),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-        modifier = modifier.height(46.dp)
+    val shape = RoundedCornerShape(13.dp)
+    val fill = if (enabled) {
+        Brush.verticalGradient(listOf(Color(0xFFFF4D67), Color(0xFFE72A48)))
+    } else {
+        Brush.verticalGradient(listOf(DarkraiColors.SubtleSurface, DarkraiColors.SubtleSurface))
+    }
+    Box(
+        modifier = modifier
+            .height(46.dp)
+            .clip(shape)
+            .background(fill)
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center
     ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            if (icon != null) {
+                Icon(
+                    icon,
+                    contentDescription = null,
+                    tint = if (enabled) DarkraiColors.OnAccent else DarkraiColors.Muted,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+            Text(
+                text = text,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                color = if (enabled) DarkraiColors.OnAccent else DarkraiColors.Muted
+            )
         }
-        Text(text = text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
 }
 
@@ -315,7 +349,7 @@ fun DarkraiSecondaryButton(
         shape = RoundedCornerShape(12.dp),
         border = BorderStroke(1.dp, DarkraiColors.Border),
         colors = ButtonDefaults.outlinedButtonColors(
-            containerColor = DarkraiColors.Card,
+            containerColor = DarkraiColors.SubtleSurface,
             contentColor = DarkraiColors.Ink
         ),
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
@@ -456,6 +490,6 @@ fun InlineVideoPreview(
             .fillMaxWidth()
             .height(heightDp.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(DarkraiColors.Ink)
+            .background(DarkraiColors.VideoBackdrop)
     )
 }
