@@ -21,6 +21,24 @@ import okhttp3.RequestBody.Companion.toRequestBody
 
 class GeminiClient(private val vault: EncryptedVault) {
 
+    private val chatClient = AiChatClient(vault)
+
+    /**
+     * Real chat. Gemini answers first; Groq or OpenAI answer when Gemini has no key
+     * or fails. Returns the live reply, or the real error text. There is no canned answer.
+     */
+    suspend fun chat(
+        userMessage: String,
+        niche: String,
+        topHooks: List<String>,
+        history: List<ChatTurn> = emptyList()
+    ): String = chatClient.answer(userMessage, niche, topHooks, history).fold(
+        onSuccess = { it.text },
+        onFailure = { err ->
+            "I could not reach the AI model.\n\n${err.message.orEmpty()}"
+        }
+    )
+
     private suspend fun callGenerateContent(systemPrompt: String, userPrompt: String): Result<String> =
         withContext(Dispatchers.IO) {
             runCatching {
@@ -66,20 +84,6 @@ class GeminiClient(private val vault: EncryptedVault) {
                 }
             }
         }
-
-    suspend fun chat(
-        userMessage: String,
-        niche: String,
-        topHooks: List<String>
-    ): String {
-        val hooksLine = if (topHooks.isNotEmpty()) topHooks.joinToString(" | ") else "None synced yet"
-        val system = "You are Darkrai, a concise personal short-form video assistant for niche '$niche'. " +
-            "Top performing hooks so far: $hooksLine. Reply cleanly in practical creator terms."
-        return callGenerateContent(system, userMessage).getOrElse {
-            val hookTip = topHooks.firstOrNull()?.let { " Your best hook so far is \"$it\" — try a fresh twist on that structure." }.orEmpty()
-            "Offline Mode (add a free Gemini API key in Vault for live AI): For '$niche', focus on a 3–6 word pattern-interrupt hook in the first 1.5s, keep pacing tight at 1.05x–1.2x, and finish with a loop or single question CTA.$hookTip"
-        }
-    }
 
     suspend fun generateEditPlan(instruction: String, durationMs: Long): AiEditPlan {
         val system = """
